@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+	<meta charset="UTF-8">
+	<title th:text="|Calculadora - ${operation}|">Calculadora</title>
+</head>
+<body>
+	<main>
+		<h1 th:text="${operation}">Operación</h1>
+
+		<p th:if="${error != null}" th:text="${error}">Error en la operación</p>
+
+		<p th:unless="${error != null}">
+			<span th:text="${expression}">0 + 0</span> =
+			<strong th:text="${result}">0</strong>
+		</p>
+	</main>
+</body>
+</html>

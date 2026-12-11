@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+	<meta charset="UTF-8">
+	<title>Red social de aula - Acceso</title>
+</head>
+<body>
+	<main>
+		<h1>Red social de aula</h1>
+
+		<p th:if="${error != null}" th:text="${error}">Error</p>
+		<p th:if="${message != null}" th:text="${message}">Mensaje</p>
+
+		<form th:action="@{/network/signin}" method="post">
+			<label for="name">Nombre (solo letras):</label>
+			<input id="name" name="name" type="text" required>
+			<button type="submit">Entrar</button>
+		</form>
+
+		<p><a th:href="@{/network/info}">Información del centro</a></p>
+	</main>
+</body>
+</html>

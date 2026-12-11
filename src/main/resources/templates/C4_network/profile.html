@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+	<meta charset="UTF-8">
+	<title>Perfil - Red social de aula</title>
+</head>
+<body>
+	<main>
+		<p th:if="${error != null}" th:text="${error}">Error</p>
+		<p th:if="${message != null}" th:text="${message}">Mensaje</p>
+
+		<h1 th:text="${greeting}">Hola, usuario!</h1>
+		<p>Idioma actual: <strong th:text="${languageLabel}">Español</strong></p>
+
+		<form th:action="@{/network/language}" method="post">
+			<label for="language">Cambiar idioma:</label>
+			<select id="language" name="language">
+				<option value="es" th:selected="${language == 'es'}">Español (es)</option>
+				<option value="en" th:selected="${language == 'en'}">English (en)</option>
+				<option value="fr" th:selected="${language == 'fr'}">Français (fr)</option>
+			</select>
+			<button type="submit">Guardar idioma</button>
+		</form>
+
+		<p><a th:href="@{/network/info}">Web del centro</a></p>
+
+		<form th:action="@{/network/logout}" method="post">
+			<button type="submit">Cerrar sesión</button>
+		</form>
+	</main>
+</body>
+</html>

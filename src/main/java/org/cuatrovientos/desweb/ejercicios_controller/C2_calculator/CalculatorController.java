@@ -50,6 +50,7 @@ public class CalculatorController {
 	}
 
 
+	// División por cero: se captura la excepción del servicio y se responde mostrando el error en la vista Thymeleaf.
 	@GetMapping("/div/{left}/{right}")
 	public String div(
 			@PathVariable int left,

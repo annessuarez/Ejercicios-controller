@@ -1,3 +1,5 @@
+package org.cuatrovientos.desweb.ejercicios_controller.C2_calculator;
+
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
@@ -11,9 +13,6 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.view;
 
-import org.cuatrovientos.desweb.ejercicios_controller.C2_calculator.CalculatorController;
-import org.cuatrovientos.desweb.ejercicios_controller.C2_calculator.CalculatorService;
-
 @WebMvcTest(CalculatorController.class)
 @Import(CalculatorService.class)
 class CalculatorControllerTest {
@@ -25,7 +24,7 @@ class CalculatorControllerTest {
 	void addsPathVariablesUsingTemplate() throws Exception {
 		mockMvc.perform(get("/calculator/add/4/6"))
 				.andExpect(status().isOk())
-				.andExpect(view().name("calculator/result"))
+				.andExpect(view().name("C2_calculator/result"))
 				.andExpect(model().attribute("result", 10))
 				.andExpect(content().string(containsString("4 + 6")))
 				.andExpect(content().string(containsString("10")));
@@ -35,12 +34,12 @@ class CalculatorControllerTest {
 	void addsQueryParamsWithDefaults() throws Exception {
 		mockMvc.perform(get("/calculator/add"))
 				.andExpect(status().isOk())
-				.andExpect(view().name("calculator/result"))
+				.andExpect(view().name("C2_calculator/result"))
 				.andExpect(model().attribute("result", 0));
 
 		mockMvc.perform(get("/calculator/add").param("left", "7").param("right", "5"))
 				.andExpect(status().isOk())
-				.andExpect(view().name("calculator/result"))
+				.andExpect(view().name("C2_calculator/result"))
 				.andExpect(model().attribute("result", 12));
 	}
 
@@ -48,7 +47,7 @@ class CalculatorControllerTest {
 	void subtractsPathVariables() throws Exception {
 		mockMvc.perform(get("/calculator/sub/10/3"))
 				.andExpect(status().isOk())
-				.andExpect(view().name("calculator/result"))
+				.andExpect(view().name("C2_calculator/result"))
 				.andExpect(model().attribute("result", 7));
 	}
 
@@ -56,7 +55,7 @@ class CalculatorControllerTest {
 	void multipliesPathVariables() throws Exception {
 		mockMvc.perform(get("/calculator/mul/3/5"))
 				.andExpect(status().isOk())
-				.andExpect(view().name("calculator/result"))
+				.andExpect(view().name("C2_calculator/result"))
 				.andExpect(model().attribute("result", 15));
 	}
 
@@ -64,7 +63,7 @@ class CalculatorControllerTest {
 	void dividesPathVariables() throws Exception {
 		mockMvc.perform(get("/calculator/div/20/4"))
 				.andExpect(status().isOk())
-				.andExpect(view().name("calculator/result"))
+				.andExpect(view().name("C2_calculator/result"))
 				.andExpect(model().attribute("result", 5));
 	}
 
@@ -78,7 +77,7 @@ class CalculatorControllerTest {
 	void handlesDivisionByZeroWithoutStackTrace() throws Exception {
 		mockMvc.perform(get("/calculator/div/10/0"))
 				.andExpect(status().isBadRequest())
-				.andExpect(view().name("calculator/result"))
+				.andExpect(view().name("C2_calculator/result"))
 				.andExpect(model().attributeExists("error"))
 				.andExpect(content().string(containsString("No se puede dividir entre cero.")));
 	}

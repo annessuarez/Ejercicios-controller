@@ -25,28 +25,28 @@ public class CalculatorController {
 			Model model) {
 		int result = calculatorService.add(left, right);
 		populateResult(model, "Suma", "%d + %d".formatted(left, right), result);
-		return "calculator/result";
+		return "C2_calculator/result";
 	}
 
 	@GetMapping("/add/{left}/{right}")
 	public String add(@PathVariable int left, @PathVariable int right, Model model) {
 		int result = calculatorService.add(left, right);
 		populateResult(model, "Suma", "%d + %d".formatted(left, right), result);
-		return "calculator/result";
+		return "C2_calculator/result";
 	}
 
 	@GetMapping("/sub/{left}/{right}")
 	public String sub(@PathVariable int left, @PathVariable int right, Model model) {
 		int result = calculatorService.sub(left, right);
 		populateResult(model, "Resta", "%d - %d".formatted(left, right), result);
-		return "calculator/result";
+		return "C2_calculator/result";
 	}
 
 	@GetMapping("/mul/{left}/{right}")
 	public String mul(@PathVariable int left, @PathVariable int right, Model model) {
 		int result = calculatorService.mul(left, right);
 		populateResult(model, "Multiplicación", "%d * %d".formatted(left, right), result);
-		return "calculator/result";
+		return "C2_calculator/result";
 	}
 
 
@@ -65,7 +65,7 @@ public class CalculatorController {
 			response.setStatus(HttpServletResponse.SC_BAD_REQUEST);
 			model.addAttribute("error", ex.getMessage());
 		}
-		return "calculator/result";
+		return "C2_calculator/result";
 	}
 
 	private void populateResult(Model model, String operation, String expression, int result) {
